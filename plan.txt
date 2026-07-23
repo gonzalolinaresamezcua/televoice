@@ -1,0 +1,105 @@
+Voice Business con Inteligencia Artificial
+Plan de desarrollo de software (solo conceptos)
+Enfoque: construcción en GitHub con agentes de Cursor → despliegue en servidor Linux con Plesk
+Visión del producto
+Plataforma de agente de voz inteligente para recepción de llamadas 24/7 orientada a cualquier tipo de negocio (restaurantes, clínicas, talleres, hoteles, peluquerías, despachos profesionales, comercios, servicios a domicilio, etc.).
+Incluye:
+
+Agente de voz con IA (atención telefónica, citas/reservas, FAQs, cualificación de leads y gestión de solicitudes en español de España + soporte multilingüe).
+CRM propio de gestión de citas, reservas, leads y operaciones (disponibilidad, altas, modificaciones, cancelaciones, estados y reglas de negocio configurables).
+Panel de administración multi-tenant profesional (configuración por negocio, analytics, takeover manual).
+Automatizaciones de avisos por SMS y email.
+Arquitectura preparada para escalar a cientos de negocios de cualquier sector.
+
+Diferenciadores clave:
+
+CRM nativo y flexible (no dependencia de terceros para la lógica principal de citas/reservas/leads).
+Voces premium con acento español de España.
+Cumplimiento RGPD + AI Act (transparencia, logs, supervisión humana, residencia de datos en UE).
+Despliegue controlado y reproducible en servidor Linux gestionado con Plesk.
+Configurable por sector y por negocio (prompts, horarios, reglas, campos personalizados).
+
+Objetivo técnico del plan
+Desarrollar el software completo como repositorio(s) en GitHub, utilizando agentes de Cursor de forma intensiva para acelerar implementación, testing y documentación.
+Una vez estabilizado el MVP, desplegarlo en un servidor Linux con Plesk (dominios, bases de datos, Node.js/Python/Docker, SSL, copias de seguridad y monitorización nativa de Plesk).
+Stack conceptual recomendado
+
+Frontend / Dashboard: aplicación web moderna (React/Next.js o equivalente) multi-tenant.
+Backend / API: servicio principal (Node.js o Python) + lógica de citas/reservas/leads.
+Voice AI: integración de modelos de IA (STT + LLM + TTS) + tools/functions configurables por negocio.
+CRM propio: base de datos + motor de disponibilidad, estados y reglas de negocio parametrizables.
+Comunicaciones: operadores de telefonía (SIP/API) + SMS/Email.
+Infraestructura: contenedores (Docker) o servicios nativos soportados por Plesk + PostgreSQL/MySQL + almacenamiento de logs.
+Observabilidad y cumplimiento: logging estructurado, trazabilidad de conversaciones, versionado de prompts y guiones legales.
+Repositorio: monorepo o multi-repo en GitHub con CI (GitHub Actions), issues, PRs y agentes de Cursor.
+
+Estructura de trabajo en GitHub + Cursor
+
+Repositorio principal (o monorepo) con carpetas claras:
+apps/dashboard · apps/api · packages/crm · packages/voice-agent · packages/config · infra · docs · prompts
+Uso intensivo de agentes de Cursor para:
+Generación y refactorización de código.
+Definición de arquitectura y esquemas de base de datos.
+Creación de tests, documentación y scripts de despliegue.
+Iteración rápida de prompts del agente de voz y tools de negocio.
+
+Flujo de trabajo: ramas por feature → PRs revisados → merge a main → tags de versión → artefactos listos para despliegue.
+Documentación viva en el propio repositorio (README técnico, guías de contribución, runbooks de despliegue y cumplimiento).
+
+Fases de desarrollo (conceptos)
+Fase 1 – Descubrimiento y arquitectura
+Definición de requisitos genéricos + parametrización por sector, arquitectura técnica, diseño UI/UX del dashboard, modelado del CRM flexible y definición inicial de prompts y tools del agente de voz.
+Fase 2 – Voice AI
+Implementación del agente de voz: integración de modelos de IA, herramientas (tools) configurables para consultar disponibilidad, crear/modificar/cancelar citas o reservas, cualificar leads y responder FAQs. Gestión de conversaciones 24/7 y registro de interacciones.
+Fase 3 – CRM propio
+Núcleo de gestión: disponibilidad por negocio/turno/recurso, altas, modificaciones, cancelaciones, estados y reglas de negocio parametrizables. Multi-tenancy a nivel de datos y configuración.
+Fase 4 – Dashboard multi-tenant
+Panel de administración: configuración por negocio (horarios, prompts, campos, reglas), analytics, visualización de citas/reservas/leads, takeover manual de llamadas y gestión de usuarios/roles.
+Fase 5 – Automatizaciones, cumplimiento y calidad
+
+Avisos automáticos SMS/Email.
+QA exhaustivo (conversaciones, edge cases, rendimiento, distintos sectores).
+RGPD (minimización, derechos, DPA, residencia UE).
+AI Act: transparencia (aviso de IA al inicio de llamada), supervisión humana, logs y trazabilidad, documentación técnica.
+Monitorización y preparación de despliegue.
+
+Fase 6 – Documentación, capacitación y estabilización
+Documentación técnica completa, manuales de uso, guías de implantación para distintos tipos de negocios, transferencia de conocimiento y soporte hiperactivo inicial post-lanzamiento.
+Cronograma conceptual de implementación
+
+Semanas 1-2: Kick-off, arquitectura final, diseño del dashboard y prompts base genéricos + parametrizables.
+Semanas 3-7: Desarrollo core (Voice AI + CRM + Dashboard) con agentes de Cursor.
+Semanas 8-10: Automatizaciones, testing con escenarios de distintos sectores y ajustes de voz.
+Semanas 11-12: Preparación de artefactos, despliegue en Plesk, capacitación y estabilización.
+
+Despliegue en servidor Linux con Plesk
+
+Entorno objetivo: servidor Linux gestionado con Plesk.
+Componentes a desplegar:
+Aplicación web (dashboard) y API.
+Base de datos (PostgreSQL o MySQL gestionada desde Plesk).
+Contenedores Docker (si se usa) o Node.js/Python nativos.
+Integraciones de telefonía, SMS y email.
+Logging, monitorización y copias de seguridad nativas de Plesk.
+SSL, dominios y subdominios multi-tenant.
+
+Proceso: artefactos generados desde GitHub Actions → despliegue limpio y reproducible en Plesk → configuración inicial por negocio.
+
+Cumplimiento normativo · España / UE
+
+AI Act (Reglamento UE 2024/1689): transparencia (aviso de IA), supervisión humana, trazabilidad y logs, documentación técnica.
+RGPD: minimización de datos, bases de legitimación, derechos de los interesados, DPA con subencargados, residencia de datos en la Unión Europea.
+Kit de implantación para el cliente final (deberes como implantador, información al usuario, canal de reclamaciones).
+Arquitectura preparada para posibles reclasificaciones futuras según el uso real del sistema.
+
+Diferencias clave del enfoque
+
+Agente de voz adaptable a cualquier sector (no limitado a restauración).
+CRM propio y flexible incluido.
+Confirmaciones y recordatorios automáticos por SMS/Email.
+Arquitectura multi-tenant lista para escalar.
+RGPD + AI Act desde el diseño.
+Desarrollo 100 % controlado en GitHub con agentes de Cursor.
+Instalación y operación en servidor Linux con Plesk.
+
+Este plan se centra exclusivamente en conceptos técnicos y de producto. Una vez aprobado el alcance, se puede detallar la estructura exacta del repositorio, los prompts base y el runbook de despliegue en Plesk.
