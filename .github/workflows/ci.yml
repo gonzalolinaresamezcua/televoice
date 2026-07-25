@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm install
+      - run: npm run build -w @televoice/shared
+      - run: npm run build -w @televoice/config
+      - run: npm run build -w @televoice/crm
+      - run: npm run build -w @televoice/voice-agent
+      - name: Prisma generate
+        working-directory: apps/api
+        env:
+          DATABASE_URL: file:./dev.db
+        run: npx prisma generate
+      - run: npm run lint -w @televoice/api
+      - run: npm run build -w @televoice/dashboard
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:4000

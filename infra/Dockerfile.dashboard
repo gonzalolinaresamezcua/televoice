@@ -1,0 +1,12 @@
+FROM node:20-bookworm-slim
+WORKDIR /app
+COPY package.json ./
+COPY apps/dashboard/package.json apps/dashboard/
+COPY packages/shared/package.json packages/shared/
+RUN npm install --workspace=@televoice/dashboard --include-workspace-root
+COPY . .
+RUN npm run build -w @televoice/shared \
+ && npm run build -w @televoice/dashboard
+WORKDIR /app/apps/dashboard
+EXPOSE 3000
+CMD ["npm", "run", "start"]

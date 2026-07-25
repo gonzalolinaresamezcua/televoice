@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  name      String
+  sector    String   @default("general")
+  active    Boolean  @default(true)
+  configJson String  @default("{}")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users         User[]
+  contacts      Contact[]
+  appointments  Appointment[]
+  leads         Lead[]
+  faqs          Faq[]
+  conversations Conversation[]
+  auditLogs     AuditLog[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  tenantId     String
+  email        String
+  name         String
+  passwordHash String
+  role         String   @default("admin") // owner | admin | agent | viewer
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, email])
+}
+
+model Contact {
+  id        String   @id @default(cuid())
+  tenantId  String
+  name      String
+  phone     String?
+  email     String?
+  notes     String?
+  metaJson  String   @default("{}")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tenant       Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  appointments Appointment[]
+  leads        Lead[]
+
+  @@index([tenantId, phone])
+}
+
+model Appointment {
+  id          String   @id @default(cuid())
+  tenantId    String
+  contactId   String?
+  title       String
+  service     String?
+  startsAt    DateTime
+  endsAt      DateTime
+  status      String   @default("confirmed")
+  notes       String?
+  source      String   @default("voice") // voice | dashboard | api
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tenant  Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, startsAt])
+  @@index([tenantId, status])
+}
+
+model Lead {
+  id         String   @id @default(cuid())
+  tenantId   String
+  contactId  String?
+  name       String
+  phone      String?
+  email      String?
+  interest   String
+  notes      String?
+  status     String   @default("new")
+  score      Int      @default(50)
+  source     String   @default("voice")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  tenant  Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, status])
+}
+
+model Faq {
+  id        String   @id @default(cuid())
+  tenantId  String
+  question  String
+  answer    String
+  tags      String   @default("")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+}
+
+model Conversation {
+  id              String   @id @default(cuid())
+  tenantId        String
+  channel         String   @default("chat")
+  status          String   @default("active")
+  callerPhone     String?
+  callerName      String?
+  aiDisclosureSaid Boolean @default(false)
+  needsHuman      Boolean  @default(false)
+  summary         String?
+  transcriptJson  String   @default("[]")
+  metaJson        String   @default("{}")
+  startedAt       DateTime @default(now())
+  endedAt         DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, status])
+  @@index([tenantId, startedAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  tenantId  String?
+  actorId   String?
+  action    String
+  entity    String?
+  entityId  String?
+  detailJson String  @default("{}")
+  createdAt DateTime @default(now())
+
+  tenant Tenant? @relation(fields: [tenantId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, createdAt])
+}

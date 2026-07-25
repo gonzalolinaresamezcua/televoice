@@ -1,0 +1,27 @@
+{
+  "name": "televoice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma de agente de voz IA + CRM multi-tenant para negocios",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build -w @televoice/shared && npm run build -w @televoice/config && npm run build -w @televoice/crm && npm run build -w @televoice/voice-agent",
+    "dev:api": "npm run build:packages && npm run dev -w @televoice/api",
+    "dev:dashboard": "npm run build -w @televoice/shared && npm run dev -w @televoice/dashboard",
+    "build": "npm run build:packages && npm run build -w @televoice/api && npm run build -w @televoice/dashboard",
+    "db:generate": "npm run db:generate -w @televoice/api",
+    "db:push": "npm run db:push -w @televoice/api",
+    "db:seed": "npm run db:seed -w @televoice/api",
+    "setup": "npm run build:packages && npm run db:generate && npm run db:push && npm run db:seed",
+    "start:api": "npm run start -w @televoice/api",
+    "start:dashboard": "npm run start -w @televoice/dashboard",
+    "lint": "npm run lint -w @televoice/api"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
